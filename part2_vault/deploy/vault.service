@@ -1,0 +1,17 @@
+# /etc/systemd/system/vault.service  (change User and the two paths)
+[Unit]
+Description=Credit Card Vault (gunicorn)
+After=network.target mysql.service
+
+[Service]
+User=vault
+WorkingDirectory=/opt/vault
+ExecStart=/opt/vault/venv/bin/gunicorn --workers 1 --threads 4 --bind 127.0.0.1:8000 app:app
+# One worker on purpose: the login lockout counter lives in memory, so several workers would each keep their own count
+Restart=on-failure
+# Hardening: the service cannot write outside its folder
+NoNewPrivileges=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Customers (references only)</h1>
+<p class="muted">Admins cannot read customer details. They can erase a customer, with their stored cards, on request. Customers with invoices cannot be erased.</p>
+{% if rows %}
+<table>
+  <thead><tr><th>Ref</th><th></th></tr></thead>
+  <tbody>
+  {% for c in rows %}
+    <tr><td class="mono">{{ c.ref }}</td>
+        <td><form class="inline" method="post" action="{{ url_for('customer_delete', customer_id=c.customer_id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="danger" type="submit">Erase</button></form></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p class="muted">No customers.</p>{% endif %}
+{% endblock %}

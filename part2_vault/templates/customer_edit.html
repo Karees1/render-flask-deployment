@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Edit {{ c.ref }}</h1>
+<div class="card">
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Full name <input name="name" required maxlength="100" value="{{ c.name }}"></label>
+    <label>Email <input name="email" type="email" required maxlength="120" value="{{ c.email }}"></label>
+    <label>Phone <input name="phone" required maxlength="30" value="{{ c.phone }}"></label>
+    <label>Address <input name="address" required maxlength="200" value="{{ c.address }}"></label>
+    <button type="submit">Save changes</button>
+  </form>
+</div>
+<p><a href="{{ url_for('customers') }}">Back to customers</a></p>
+{% endblock %}

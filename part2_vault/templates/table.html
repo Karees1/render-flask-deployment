@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ title }}</h1>
+{% if rows %}
+<table>
+  <thead><tr>{% for column in rows[0].keys() %}<th>{{ column.replace('_', ' ') }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for row in rows %}<tr>{% for value in row.values() %}<td>{{ value if value is not none else '' }}</td>{% endfor %}</tr>{% endfor %}
+  </tbody>
+</table>
+{% else %}<p class="muted">Nothing here yet.</p>{% endif %}
+{% endblock %}
