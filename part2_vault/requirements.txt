@@ -1,0 +1,4 @@
+Flask>=3.0
+PyMySQL>=1.1
+cryptography>=42        # PyMySQL needs it for MySQL 8's default login method
+gunicorn>=22            # production web server (Linux hosting)

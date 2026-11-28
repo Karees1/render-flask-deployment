@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Stored cards</h1>
+{% if session.role == 'billing_clerk' %}
+<div class="card">
+  <h2 class="first">Store a card (once per customer)</h2>
+  {% if customers %}
+  <form method="post" action="{{ url_for('card_new') }}" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Customer
+      <select name="customer_id" required>
+        {% for c in customers %}<option value="{{ c.customer_id }}">{{ c.ref }} - {{ c.name }}</option>{% endfor %}
+      </select></label>
+    <label>Card number <input name="pan" required inputmode="numeric" maxlength="23" autocomplete="off"></label>
+    <label>Expiry (MM/YY) <input name="expiry" required maxlength="5" placeholder="09/28" autocomplete="off"></label>
+    <label>Name on card <input name="holder" required maxlength="60" autocomplete="off"></label>
+    <button type="submit">Store (encrypted)</button>
+  </form>
+  <p class="muted">The security code (CVV) is never stored.</p>
+  {% else %}<p class="muted">Add a customer first.</p>{% endif %}
+</div>
+{% endif %}
+{% if rows %}
+<table>
+  <thead><tr><th>Card</th><th>Customer</th><th>Brand</th><th>Stored by</th><th>Stored at</th><th></th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td>#{{ r.card_id }}</td><td class="mono">{{ r.customer_ref }}</td><td>{{ r.brand_name }}</td>
+        <td>{{ r.stored_by }}</td><td>{{ r.created_at }}</td>
+        <td>
+          {% if session.role == 'billing_clerk' %}
+          <form class="inline" method="post" action="{{ url_for('card_reveal', card_id=r.card_id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="quiet" type="submit">Reveal (logged)</button></form>
+          {% elif session.role == 'admin' %}
+          <form class="inline" method="post" action="{{ url_for('card_delete', card_id=r.card_id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="danger" type="submit">Delete</button></form>
+          {% endif %}
+        </td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p class="muted">No cards stored yet.</p>{% endif %}
+{% endblock %}

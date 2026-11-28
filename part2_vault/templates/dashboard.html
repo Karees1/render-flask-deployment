@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Welcome, {{ session.full_name }}</h1>
+<div class="card">
+  <p>You are signed in as <strong>{{ session.role }}</strong>. This is what your role may do:</p>
+  <dl class="notes">
+    {% for what, allowed in notes %}<dt>{{ what }}</dt><dd>{{ allowed }}</dd>{% endfor %}
+  </dl>
+</div>
+<p class="muted">Card and customer details are stored AES-256 encrypted. Passwords are stored only as salted SHA-256 hashes.</p>
+{% endblock %}

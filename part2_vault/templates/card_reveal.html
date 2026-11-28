@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Card #{{ card.card_id }} (decrypted)</h1>
+<div class="card">
+  <dl class="notes">
+    <dt>Card number</dt><dd class="mono">{{ card.pan }}</dd>
+    <dt>Expiry</dt><dd class="mono">{{ card.expiry }}</dd>
+    <dt>Name on card</dt><dd>{{ card.holder }}</dd>
+  </dl>
+</div>
+<p class="muted">This reveal has been written to the audit trail.</p>
+<p><a href="{{ url_for('cards') }}">Back to cards</a></p>
+{% endblock %}

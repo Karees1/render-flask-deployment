@@ -1,0 +1,7 @@
+.env
+demo_credentials.txt
+certs/
+__pycache__/
+*.pyc
+*.log
+venv/
